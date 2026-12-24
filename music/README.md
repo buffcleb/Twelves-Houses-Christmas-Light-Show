@@ -51,4 +51,4 @@ recording of it still belongs to somebody. Before you publish a song, check that
 | [Choral Public Domain Library](https://www.cpdl.org/wiki/index.php/Christmas) | Choral scores by season | The licence on each edition |
 | [The Hymns and Carols of Christmas](https://www.hymnsandcarolsofchristmas.com/) | Words, tunes and history of a great many carols | Modern arrangements may be protected |
 
-Checked in December 2026. This is a starting point, not legal advice.
+List made in December 2026. It is a starting point, not legal advice.
