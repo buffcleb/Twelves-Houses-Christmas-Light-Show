@@ -117,6 +117,11 @@ list of places to find more.
 | `build.mjs`, `worker.js`, `wrangler.jsonc` | Everything for Cloudflare |
 | `docs/` | The pictures above. The diagrams are the `.html` files |
 
+## Licence
+
+The code and pictures are under the [MIT licence](LICENSE). The songs in `music/` are not covered by it: they are listed as
+public domain, with the details in [the music README](music/README.md).
+
 ## Credits
 
 Music by Starlifter and Roots in Blue, United States Air Force Band of Mid-America. See [the music README](music/README.md)
