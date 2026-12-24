@@ -8,7 +8,9 @@ Each of the twelve houses is a note of the scale and each floor is an octave. Th
 writes down what it heard, then plays it back as light: windows for the melody, the tree for loudness, the quay
 for the beat. Pick one of six carols, drop in a song of your own, or play the houses yourself.
 
-There are no 3D models or image files. The town, the snow, the people and the sky are all made from code when the
+**[See it live](https://twelvehouses.buffcleb.com)**
+
+There are no 3D models or image files in the show. The town, the snow, the people and the sky are all made from code when the
 page opens.
 
 ![The town's windows changing with the music as fireworks open over the tree](docs/finale.gif)
@@ -92,6 +94,8 @@ again to publish changes.
 
 - **The address:** change `name` in [`wrangler.jsonc`](wrangler.jsonc) before the first deploy.
 - **Your own domain:** in the Cloudflare dashboard, open the Worker, then Settings, then Domains & Routes.
+- **Sharing the link:** the preview that Facebook and others show comes from the `og:` lines at the top of `site/index.html` and
+  the pictures in `site/share/`. Replace `twelvehouses.buffcleb.com` there with your own address.
 - **Song links:** songs load only inside the show. A pasted link or another site is refused, so nobody else spends your
   allowance. It is a fence, not copy protection.
 - **Cost:** the page and code are static files, which Cloudflare serves free. Only songs run the Worker and count towards

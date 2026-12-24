@@ -15,6 +15,7 @@ const FOLDERS = [                                      // the first match wins
   ['/', here('site')],
 ];
 const TYPES = {
+  '.jpg': 'image/jpeg',
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.wav': 'audio/wav', '.flac': 'audio/flac', '.ogg': 'audio/ogg',
 };
