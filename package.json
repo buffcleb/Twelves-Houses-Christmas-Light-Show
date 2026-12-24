@@ -1,0 +1,15 @@
+{
+  "name": "twelve-houses",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A harbour town on Christmas Eve that performs music as light, in the browser.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node build.mjs",
+    "preview": "npx wrangler@4 dev",
+    "deploy": "npx wrangler@4 deploy"
+  },
+  "dependencies": { "three": "0.160.1" }
+}

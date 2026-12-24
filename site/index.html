@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Twelve Houses</title>
+  <meta name="theme-color" content="#071320" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 30V13L16 3l11 10v17z' fill='%23a5342b'/%3E%3Cpath d='M12 15h8v9h-8z' fill='%23ffd08a'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    { "imports": {
+      "three": "./vendor/three/three.module.min.js",
+      "three/addons/": "./vendor/three/addons/"
+    } }
+  </script>
+</head>
+<body data-mode="title">
+  <div id="stage" aria-hidden="true"></div>
+
+  <main id="title">
+    <h1>Twelve Houses</h1>
+    <p class="lede">A harbour town on Christmas Eve. Each house is a note of the scale, each floor an octave, and the windows light as the music is played. Public domain recordings by bands of the US Air Force.</p>
+    <ul id="programme"></ul>
+    <p class="aside">
+      <label class="own">Play your own song<input id="file" type="file" accept="audio/*" /></label>
+      <span>or click any house to ring it.</span>
+      <span class="keys">Or press <kbd>Q</kbd> to <kbd>]</kbd>, with <kbd>Shift</kbd> for high notes, <kbd id="low">Control</kbd> for low.</span>
+    </p>
+  </main>
+
+  <div id="hud">
+    <button id="play" class="icon" aria-label="Pause"></button>
+    <div id="now"></div>
+    <div id="garland">
+      <canvas aria-hidden="true"></canvas>
+      <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Position in song" />
+    </div>
+    <div id="clock"></div>
+    <button id="mute" class="icon" aria-label="Mute" aria-pressed="false"></button>
+    <button id="full" class="icon" aria-label="Full screen"></button>
+    <button id="leave">Programme</button>
+  </div>
+
+  <button id="info" class="icon" aria-label="How it works" aria-haspopup="dialog" title="How it works">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M12 11v5.500M12 7.500v.01"/></svg>
+  </button>
+
+  <dialog id="about" aria-labelledby="about-title">
+    <button id="shut" class="icon" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <div class="pages" tabindex="-1" autofocus>
+      <h2 id="about-title">How it works</h2>
+      <p>The page listens to a whole song before it plays a note, writes down what it heard, then performs it as light. Everything happens in your browser.</p>
+
+      <div id="score-map" aria-hidden="true"></div>
+      <p class="caption">The town’s 36 notes, live. Play one here<span class="typed">, or press <kbd>Q</kbd> to <kbd>]</kbd></span>.</p>
+
+      <details open>
+        <summary>What follows what</summary>
+        <dl>
+          <dt>Windows, gables</dt><dd>the melody: one house per note, one floor per octave</dd>
+          <dt>Tree</dt><dd>loudness, filling from the bottom up</dd>
+          <dt>Quay lights</dt><dd>the beat, one lamp post at a time</dd>
+          <dt>Boats</dt><dd>the bass</dd>
+          <dt>Aurora, hillside</dt><dd>the slow swell of the piece</dd>
+        </dl>
+      </details>
+
+      <details>
+        <summary>Listening to a song</summary>
+        <p>The song is mixed down to one channel and cut into 50 slices a second. A Fourier transform splits each slice into its pitches, and those are matched to the 48 semitones from C3 to B6. Overtones are subtracted, so one sung note doesn’t light several windows. The highest octave shares the top floor.</p>
+        <p>A second pass uses much shorter windows, 46 milliseconds instead of 186, to catch the attack of each note. The tempo comes from how well those attacks line up with themselves when shifted in time. The beats are then the best path through the whole song, and the bars are threes or fours, whichever has the clearer accent.</p>
+        <p>This runs in a Web Worker, so the picture never stops for it. The result is saved in your browser under the file’s fingerprint, so the next visit skips the wait.</p>
+      </details>
+
+      <details>
+        <summary>Staying in time</summary>
+        <p>Nothing in the show is triggered. For every frame the page asks how far into the song you are, allowing for the delay of your speakers, and works out the whole town from that one number. Pausing, skipping and seeking always land on the right picture, and a slow computer drops frames without drifting out of step.</p>
+      </details>
+
+      <details>
+        <summary>Directing the show</summary>
+        <p>The show is planned before the first note. Camera cuts fall on bar lines 7 to 14 seconds apart, wherever the loudness changes most, with calmer shots for quiet passages. The sleigh crosses the moon about two thirds of the way in. Fireworks go to the biggest lifts and the last loud moment, when every window comes on.</p>
+      </details>
+
+      <details>
+        <summary>Building the town</summary>
+        <p>There are no photographs or 3D models to download. The houses, tree and boats are assembled from code, and the paint, snow and stone are textures worked out with layered noise. The sky, moon and mountains are drawn with arithmetic too.</p>
+        <p>Behind each window is a room that isn’t there: the graphics card traces your line of sight into an imaginary box and finds its walls, lamp and bookcase, so the view shifts as you move.</p>
+        <p>The people are sculpted from smoothly blended solids, faces included, then given a skin of triangles. Workers do this as the page opens, which is why the crowd takes a moment to arrive.</p>
+      </details>
+
+      <details>
+        <summary>Light, water and fireworks</summary>
+        <p>The harbour is a real reflection: the scene is drawn a second time from below the waterline, then rippled. Each firework star follows its own path on the graphics card, with drag and gravity, and leaves the streak a long exposure would show.</p>
+        <p>Most lamps are added up inside the paint’s own shader, which is far cheaper than separate lights. If your computer can’t keep up, the page lowers its sharpness a little to stay smooth.</p>
+      </details>
+
+      <details>
+        <summary>Your music and your privacy</summary>
+        <p>“Play your own song” opens the file on your device and never uploads it. Songs on the programme load only when they are needed, and only the current one and the next are kept in memory.</p>
+      </details>
+
+      <details>
+        <summary>Built with</summary>
+        <p>Plain JavaScript modules, with Three.js for WebGL. The Web Audio API plays the songs and makes the bells, each one five sine waves. Web Workers do the heavy work, and IndexedDB remembers it.</p>
+      </details>
+
+      <p class="source">The code and the songs are on <a class="own" href="https://github.com/buffcleb/Twelves-Houses-Christmas-Light-Show" target="_blank" rel="noopener">GitHub</a>.</p>
+    </div>
+  </dialog>
+
+  <div id="tag" aria-hidden="true"></div>
+  <div id="status" role="status"></div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
